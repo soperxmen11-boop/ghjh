@@ -1,0 +1,19 @@
+
+/* -------- Page Transitions (safe & generic) -------- */
+:root{
+  --enter-dur: 380ms;
+  --exit-dur: 300ms;
+  --easing: cubic-bezier(.2,.8,.2,1);
+}
+.page-enter{ animation: slideInUp var(--enter-dur) var(--easing) both; }
+.page-exit { animation: slideOutDown var(--exit-dur) var(--easing) both; }
+.fade-enter{ animation: fadeIn var(--enter-dur) ease both; }
+.fade-exit { animation: fadeOut var(--exit-dur) ease both; }
+
+@keyframes slideInUp { from{opacity:0; transform: translateY(18px)} to{opacity:1; transform: translateY(0)} }
+@keyframes slideOutDown{ from{opacity:1; transform: translateY(0)} to{opacity:0; transform: translateY(18px)} }
+@keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+@keyframes fadeOut{ from{opacity:1} to{opacity:0} }
+
+/* optional smoother for cards inside page */
+.page .card, .page .hud, .page .playcard { animation: fadeIn .44s ease both; }
